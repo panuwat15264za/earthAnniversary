@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>1 year anniversary</title>
+    <link rel="stylesheet" href="style.css">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Itim&family=Nunito:wght@400;600;800&display=swap" rel="stylesheet">
+    <link rel="icon" href="data:,">
+</head>
+<body>
+    <canvas id="fx"></canvas>
+
+    <div class="screens">
+
+        <section class="screen" id="screen1" aria-label="Hold to fill">
+            <div class="card">
+                <div class="sparkle"></div>
+
+                <h1>หัวใจดวงนี้ 💗</h1>
+                <div class="sub">รอเธอมาเติมอยู่นะ &gt;&lt;</div>
+
+                <div class="holdWrap">
+                    <button class="heartBtn pulse" id="heartBtn" aria-label="Hold the heart">
+                        <svg width="210" height="210" viewBox="0 0 200 200" role="img" aria-label="heart">
+                            <defs>
+                                <linearGradient id="gFill" x1="0" y1="0" x2="0" y2="1">
+                                    <stop offset="0%" stop-color="#fff4fb" stop-opacity="1" />
+                                    <stop offset="28%" stop-color="#ffd1ea" stop-opacity="1" />
+                                    <stop offset="62%" stop-color="#ff8fc5" stop-opacity="1" />
+                                    <stop offset="100%" stop-color="#ff4fa1" stop-opacity="1" />
+                                </linearGradient>
+
+                                <linearGradient id="gSheen" x1="0" y1="0" x2="1" y2="1">
+                                    <stop offset="0%" stop-color="rgba(255,255,255,.85)" />
+                                    <stop offset="55%" stop-color="rgba(255,255,255,.05)" />
+                                    <stop offset="100%" stop-color="rgba(255,255,255,.0)" />
+                                </linearGradient>
+
+                                <filter id="softGlow" x="-50%" y="-50%" width="200%" height="200%">
+                                    <feGaussianBlur stdDeviation="3" result="blur" />
+                                    <feColorMatrix in="blur" type="matrix" values="1 0 0 0 0
+                                    0 0.7 0 0 0
+                                    0 0 0.85 0 0
+                                    0 0 0 .7 0" result="pinkBlur" />
+                                    <feMerge>
+                                        <feMergeNode in="pinkBlur" />
+                                        <feMergeNode in="SourceGraphic" />
+                                    </feMerge>
+                                </filter>
+
+                                <mask id="fillMask">
+                                    <rect id="fillRect" x="0" y="200" width="200" height="0" fill="white"></rect>
+                                </mask>
+
+                                <path id="heartPath" d="M100 172
+                                    C85 160 40 132 40 88
+                                    C40 62 58 46 78 46
+                                    C90 46 98 52 100 58
+                                    C102 52 110 46 122 46
+                                    C142 46 160 62 160 88
+                                    C160 132 115 160 100 172 Z" />
+                            </defs>
+
+                            <use href="#heartPath" fill="url(#gFill)" mask="url(#fillMask)" filter="url(#softGlow)">
+                            </use>
+
+                            <use href="#heartPath" fill="url(#gSheen)" opacity="0.55" mask="url(#fillMask)"></use>
+
+                            <use href="#heartPath" fill="none" stroke="#ff6bb3" stroke-width="7" stroke-linecap="round"
+                                stroke-linejoin="round"></use>
+
+                            <circle cx="78" cy="74" r="6" fill="rgba(255,255,255,.75)" />
+                            <circle cx="64" cy="92" r="3.5" fill="rgba(255,255,255,.6)" />
+                        </svg>
+                    </button>
+
+                    <div class="pct" id="pct">0%</div>
+                    <div class="hint" id="hint">กดค้างที่หัวใจให้เต็มนะ…</div>
+
+                    <div class="miniControls">
+                        <button class="pill" id="musicToggle">🔊 เปิดเพลง</button>
+                        <div class="vol">
+                            <span class="muted">เสียง</span>
+                            <input type="range" id="volume" min="0" max="1" step="0.01" value="0.55" />
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="screen hidden" id="screen2" aria-label="Page 2">
+            <div class="content">
+                <h2 class="center">1 year anniversary 💞</h2>
+
+                <div class="grid onecol">
+                    <div class="box">
+                        <h3 style="margin:0 0 8px;">To. อ้วน</h3>
+                        <p class="typewriter" data-speed="90" data-delay="100" style="margin:0; line-height:1.6;"
+                        data-text="
+                            Happy 1 year anniversary na เย้เราคบกันมาปีนึงแล้วนะอ้วน
+                            ผ่านอะไรด้วยกันมาเยอะเลย ต้องขอบคุณเทอนะที่เข้ามาในชีวิตเจิ้ง
+                            ขอบคุณที่เข้ากับครอบครัวเจิ้งได้ด้วย ค่อยพาไปส่งนู้นนี่นั้น
+                            ถ้ารวมคุยก็ปี6เดือนละ นึงปีที่ผ่านมาเจิ้งทําอะไรไม่ดีหรือไม่เข้าใจกัน
+                            แต่่เราก็ผ่านมาได้แล้วนะ เพราะฉะนั้นอยู่กับเจิ้งในทุกๆปีเลยนะะ!!!
+                            ไปจีนก็เรียน เดียวหนุ่มตี๋รออยู่ไทยนะะะ รักเทอนะะ😗🤟🏻"></p>
+                        <div class="center" style="margin-top:12px;">
+                            <button class="pill" id="toScreen3">ยังมีอีกน้าอ้วน ➜</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="screen hidden" id="screen3" aria-label="Page 3">
+            <div class="content center">
+                <h2 class="center">Moment 💗</h2>
+        
+                <div class="box" style="text-align:left;">
+                    <div class="video" id="videoWrap">
+                        <video id="localVideo" autoplay loop muted playsinline preload="auto" poster="" src="">
+                            ขออภัย เบราว์เซอร์ของคุณไม่รองรับวิดีโอ
+                        </video>
+                    </div>
+        
+                    <div class="center"
+                        style="margin-top:12px; display:flex; gap:10px; justify-content:center; flex-wrap:wrap;">
+                        <button class="pill" id="toScreen4">ดูรูปเพิ่ม ➜</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="screen hidden" id="screen4" aria-label="Gallery Book">
+            <div class="content center">
+                <h2 class="center">Gallery 💞</h2>
+        
+                <div class="bookWrap">
+                    <div class="bookHint">แตะด้านขวาเพื่อเปิดหน้าถัดไป • แตะด้านซ้ายเพื่อย้อนกลับ</div>
+        
+                    <div class="book" id="book">
+                        <!-- Page 1 -->
+                        <div class="page" data-i="0">
+                            <div class="pageInner">
+                                <div class="pageFront">
+                                    <img src="assets/images/1.jpg" alt="moment 1">
+                                </div>
+                                <div class="pageBack">
+                                    <div class="blankBack">💞</div>
+                                </div>
+                            </div>
+                        </div>
+                    
+                        <!-- Page 2 -->
+                        <div class="page" data-i="1">
+                            <div class="pageInner">
+                                <div class="pageFront">
+                                    <img src="assets/images/2.jpg" alt="moment 2">
+                                </div>
+                                <div class="pageBack">
+                                    <div class="blankBack">💕</div>
+                                </div>
+                            </div>
+                        </div>
+                    
+                        <!-- Page 3 -->
+                        <div class="page" data-i="2">
+                            <div class="pageInner">
+                                <div class="pageFront">
+                                    <img src="assets/images/3.jpg" alt="moment 3">
+                                </div>
+                                <div class="pageBack">
+                                    <div class="blankBack">💗</div>
+                                </div>
+                            </div>
+                        </div>
+                    
+                        <!-- Page 4 -->
+                        <div class="page" data-i="3">
+                            <div class="pageInner">
+                                <div class="pageFront">
+                                    <img src="assets/images/4.jpg" alt="moment 4">
+                                </div>
+                                <div class="pageBack">
+                                    <div class="blankBack">💖</div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="page" data-i="4">
+                            <div class="pageInner">
+                                <div class="pageFront">
+                                    <img src="assets/images/5.jpg" alt="moment 5">
+                                </div>
+                                <div class="pageBack">
+                                    <div class="blankBack">💖</div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="page" data-i="5">
+                            <div class="pageInner">
+                                <div class="pageFront">
+                                    <img src="assets/images/6.jpg" alt="moment 6">
+                                </div>
+                                <div class="pageBack">
+                                    <div class="blankBack">💖</div>
+                                </div>
+                            </div>
+                        </div>
+                    
+                        <!-- ปกหลัง -->
+                        <div class="bookBack"></div>
+                    </div>
+        
+                    <div class="bookDots" id="bookDots" aria-label="book progress"></div>
+                </div>
+        
+                <div class="center" style="margin-top:12px; display:flex; gap:10px; justify-content:center; flex-wrap:wrap;">
+                    <button class="pill" id="backToTop2">⬅️ กลับหน้าแรก</button>
+                </div>
+            </div>
+        </section>
+
+    </div>
+
+    <audio id="bgm" loop preload="auto" autoplay playsinline src=""></audio>
+
+    <script src="script.js"></script>
+</body>
+</html>

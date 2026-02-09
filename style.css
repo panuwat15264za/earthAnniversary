@@ -1,0 +1,626 @@
+:root {
+    --bg1: #ffd6e7;
+    --bg2: #f7c7ff;
+    --bg3: #fff1f7;
+    --text: #ffffff;
+    --shadow: 0 18px 60px rgba(255, 72, 140, .25);
+    --card: rgb(255, 255, 255);
+    --cardBorder: rgba(255, 255, 255, .55);
+    --accent: #ff4fa1;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+html,
+body {
+    height: 100%;
+    margin: 0;
+}
+
+body {
+    font-family: "Itim", "Nunito", system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+    background: radial-gradient(1200px 800px at 50% 35%, var(--bg3), transparent 60%),
+        linear-gradient(135deg, var(--bg1), var(--bg2));
+    color: var(--text);
+    overflow: hidden;
+    /* lock until unlocked */
+    user-select: none;
+    -webkit-user-select: none;
+    touch-action: none;
+}
+
+/* Canvas particles */
+#fx {
+    position: fixed;
+    inset: 0;
+    width: 100vw;
+    height: 100vh;
+    pointer-events: none;
+    z-index: 0;
+    /* อยู่หลังสุด */
+    opacity: .55;
+    /* ความเข้มพื้นหลัง */
+    filter: blur(.0px);
+}
+
+/* Screen wrapper */
+.screens {
+    height: 100%;
+    width: 100%;
+    position: relative;
+    z-index: 2;
+}
+
+.screen {
+    height: 100%;
+    width: 100%;
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 24px;
+    transition: opacity .55s ease, transform .55s ease;
+}
+
+.screen.hidden {
+    opacity: 0;
+    transform: scale(.98);
+    pointer-events: none;
+}
+
+/* Center card */
+.card {
+    width: min(560px, 92vw);
+    border-radius: 28px;
+    padding: 26px 22px 22px;
+    background: var(--card);
+    border: 1px solid var(--cardBorder);
+    box-shadow: var(--shadow);
+    backdrop-filter: blur(10px);
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+    z-index: 3;
+}
+
+.sparkle {
+    position: absolute;
+    inset: -40px;
+    background:
+        radial-gradient(circle at 20% 30%, rgba(255, 255, 255, .55), transparent 30%),
+        radial-gradient(circle at 78% 22%, rgba(255, 255, 255, .35), transparent 33%),
+        radial-gradient(circle at 62% 82%, rgba(255, 255, 255, .25), transparent 35%);
+    filter: blur(0.2px);
+    opacity: .7;
+    pointer-events: none;
+}
+
+h1 {
+    color: #ff4fa1;
+    margin: 6px 0 6px;
+    font-size: clamp(22px, 4vw, 30px);
+    letter-spacing: .2px;
+    text-shadow: 0 10px 30px rgba(0, 0, 0, .18);
+}
+
+.sub {
+    color: #ff4fa1;
+    margin: 0 0 14px;
+    opacity: .92;
+    font-size: clamp(16px, 3.2vw, 18px);
+}
+
+.holdWrap {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    padding: 12px 0 6px;
+}
+
+/* Heart button */
+.heartBtn{
+    width: 220px;
+    height: 220px;
+    display: grid;
+    place-items: center;
+    position: relative;
+    cursor: pointer;
+    outline: none;
+    -webkit-tap-highlight-color: transparent;
+    background: transparent;
+    border: none;
+    padding: 0;
+    border-radius: 0;
+    box-shadow: none;
+}
+.heartBtn:focus,
+.heartBtn:focus-visible {
+    outline: none;
+}
+
+.heartBtn:active .hint {
+    opacity: .9;
+}
+
+.hint {
+    color: #ff4fa1;
+    margin-top: 6px;
+    font-size: 16px;
+    opacity: .95;
+}
+
+.pct {
+    color: #ff4fa1;
+    margin-top: 6px;
+    font-size: 15px;
+    opacity: .9;
+}
+
+.miniControls {
+    margin-top: 14px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+.pill {
+    border: none;
+    padding: 10px 14px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, .45);
+    color: rgba(65, 10, 35, .9);
+    font-family: inherit;
+    font-size: 14px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, .08);
+    cursor: pointer;
+    transition: transform .15s ease, filter .15s ease;
+}
+
+.pill:hover {
+    transform: translateY(-1px);
+    filter: brightness(1.02);
+}
+
+.pill:active {
+    transform: translateY(0px) scale(.99);
+}
+
+.vol {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 12px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, .35);
+    border: 1px solid rgba(255, 255, 255, .45);
+}
+
+input[type="range"] {
+    width: 120px;
+}
+
+/* Heart animation states */
+.pulse {
+    animation: pulse 1.1s ease-in-out infinite;
+}
+
+@keyframes pulse {
+
+    0%,
+    100% {
+        transform: scale(1);
+    }
+
+    50% {
+        transform: scale(1.025);
+    }
+}
+
+.pop {
+    animation: pop .45s ease forwards;
+}
+
+@keyframes pop {
+    0% {
+        transform: scale(1);
+    }
+
+    60% {
+        transform: scale(1.08);
+    }
+
+    100% {
+        transform: scale(1);
+    }
+}
+
+/* Screen 2 content */
+.content {
+    width: min(900px, 92vw);
+    border-radius: 28px;
+    padding: 22px;
+    background: rgba(255, 255, 255, .28);
+    border: 1px solid rgba(255, 255, 255, .5);
+    box-shadow: var(--shadow);
+    backdrop-filter: blur(10px);
+    color: rgba(65, 10, 35, .92);
+    text-align: left;
+}
+
+.content h2 {
+    margin: 0 0 10px;
+    color: rgba(65, 10, 35, .95);
+    font-size: clamp(19px, 4vw, 28px);
+}
+
+.grid {
+    display: grid;
+    grid-template-columns: 1.1fr .9fr;
+    gap: 16px;
+}
+
+@media (max-width: 860px) {
+    body {
+        overflow: auto;
+        touch-action: pan-y;
+    }
+
+    .grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+.box {
+    border-radius: 20px;
+    padding: 16px;
+    background: rgba(255, 255, 255, .55);
+    border: 1px solid rgba(255, 255, 255, .65);
+}
+
+.video {
+    width: 100%;
+    border-radius: 16px;
+    overflow: hidden;
+    background: #000;
+    aspect-ratio: 9 / 16;
+    /* ✅ แนวตั้ง */
+    position: relative;
+    max-height: 520px;
+    /* กันสูงเกินไปบนจอใหญ่ (ปรับได้) */
+}
+
+.video video,
+.video iframe {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    border: 0;
+}
+
+.video video {
+    object-fit: contain;
+    /* ✅ เต็มกรอบแบบแนวตั้ง */
+    object-position: center;
+}
+
+/* Utility */
+.center {
+    text-align: center;
+}
+
+.muted {
+    color: #ff4fa1;
+    opacity: .75;
+}
+
+/* ทำให้ตอนกดค้างดูมีชีวิต (นุ่ม+พรีเมียม) */
+.heartBtn.is-holding {
+  transform: scale(1.02);
+  filter: drop-shadow(0 18px 40px rgba(255, 80, 160, .22));
+}
+
+/* ทำให้ transition หน้า 2 ดูสมูทกว่าเดิม */
+.screen {
+  will-change: opacity, transform;
+}
+
+.screen.hidden {
+  opacity: 0;
+  transform: translateY(10px) scale(.98);
+}
+
+/* Typewriter */
+.typewriter {
+    font-size: 14px;
+    position: relative;
+    white-space: pre-line;
+    /* ให้ขึ้นบรรทัดใหม่ได้ */
+}
+
+.typewriter::after {
+    content: "";
+    display: inline-block;
+    width: 10px;
+    height: 1em;
+    margin-left: 6px;
+    border-radius: 2px;
+    background: currentColor;
+    vertical-align: -2px;
+    animation: caretBlink .8s steps(1) infinite;
+    opacity: .9;
+}
+
+.typewriter.done::after {
+    opacity: 0;
+}
+
+@keyframes caretBlink {
+    50% {
+        opacity: 0;
+    }
+}
+
+/* ===== SCREEN 2: layout ใหม่ (ไม่ทับกันแน่นอน) ===== */
+#screen2 {
+    align-items: flex-start;
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+    padding: clamp(10px, 2.6vw, 18px);
+    padding-bottom: calc(clamp(10px, 2.6vw, 18px) + env(safe-area-inset-bottom));
+}
+
+/* content ไม่ต้อง scroll ซ้อน */
+#screen2 .content {
+    width: min(900px, 94vw);
+    margin: 0 auto;
+    max-height: none;
+    overflow: visible;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+/* ✅ มือถือ: บังคับเป็น 1 คอลัมน์ 2 แถว (ข้อความอยู่บน วิดีโออยู่ล่าง) */
+#screen2 .grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    grid-template-rows: minmax(0, 1fr) auto;
+    /* ✅ แถวบนยืด/หดได้ แถวล่างตามขนาดจริง */
+    gap: 12px;
+
+    /* ✅ ให้กริดกินความสูงที่เหลือในจอ เพื่อคุม overflow */
+    height: calc(100svh - 140px);
+    /* ปรับเลขนี้ได้ ถ้า h2 สูง/ต่ำ */
+    min-height: 0;
+}
+
+/* ✅ กล่องข้อความ: ให้เลื่อนภายใน */
+#screen2 .grid>.box:first-child {
+    overflow: auto;
+    -webkit-overflow-scrolling: touch;
+    min-height: 0;
+}
+
+/* ✅ กล่องวิดีโอ: ไม่โดนดันให้ทับ */
+#screen2 .grid>.box:last-child {
+    align-self: start;
+}
+
+/* วิดีโอแนวตั้ง */
+#screen2 .video {
+    aspect-ratio: 9 / 16;
+    max-height: min(40svh, 460px);
+}
+
+/* จอใหญ่ค่อยกลับไป 2 คอลัมน์ */
+@media (min-width: 861px) {
+    #screen2 .grid {
+        grid-template-columns: 1.1fr .9fr;
+        grid-template-rows: auto;
+        height: auto;
+        /* เดสก์ท็อปปล่อยตามจริง */
+    }
+
+    #screen2 .grid>.box:first-child {
+        overflow: visible;
+        /* เดสก์ท็อปไม่ต้องเลื่อนในกล่อง */
+    }
+}
+
+/* screen2 เป็นคอลัมน์เดียว */
+.grid.onecol {
+    grid-template-columns: 1fr !important;
+}
+
+/* ✅ ให้ #screen3 .content อยู่กลางจอ */
+#screen3 {
+    align-items: center;
+    /* กลางแนวตั้ง */
+    justify-content: center;
+    /* กลางแนวนอน */
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+    padding: clamp(10px, 2.6vw, 18px);
+    padding-bottom: calc(clamp(10px, 2.6vw, 18px) + env(safe-area-inset-bottom));
+}
+
+#screen3 .content {
+    width: min(900px, 94vw);
+    margin: 0 auto;
+}
+
+
+/* ===== SCREEN 4: Polaroid Stack ===== */
+#screen4 {
+    align-items: center;
+    justify-content: center;
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+    padding: clamp(10px, 2.6vw, 18px);
+    padding-bottom: calc(clamp(10px, 2.6vw, 18px) + env(safe-area-inset-bottom));
+}
+
+#screen4 .content {
+    width: min(900px, 94vw);
+    margin: 0 auto;
+}
+
+/* ===== SCREEN 4: BOOK ===== */
+.bookWrap {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    align-items: center;
+}
+
+.bookHint {
+    color: rgba(65, 10, 35, .72);
+    font-size: 13px;
+    text-align: center;
+}
+
+.book {
+    position: relative;
+    width: min(520px, 92vw);
+    height: min(560px, 68vh);
+    border-radius: 22px;
+    background: rgba(255, 255, 255, .30);
+    border: 1px solid rgba(255, 255, 255, .55);
+    box-shadow: 0 18px 60px rgba(0, 0, 0, .10);
+    overflow: hidden;
+
+    perspective: 1400px;
+}
+
+/* เงาสันหนังสือ */
+.book::before {
+    content: "";
+    position: absolute;
+    left: 50%;
+    top: 0;
+    bottom: 0;
+    width: 14px;
+    transform: translateX(-50%);
+    background: linear-gradient(to right,
+            rgba(0, 0, 0, .08),
+            rgba(255, 255, 255, .65),
+            rgba(0, 0, 0, .06));
+    opacity: .55;
+    pointer-events: none;
+}
+
+.page {
+    position: absolute;
+    inset: 14px;
+    transform-origin: left center;
+    transform-style: preserve-3d;
+    transition: transform .75s cubic-bezier(.2, .9, .2, 1);
+    border-radius: 18px;
+
+    /* ✅ เพิ่ม 2 บรรทัดนี้ */
+    z-index: var(--z, 2);
+}
+
+/* .page[data-i="0"] {
+    z-index: 5;
+}
+
+.page[data-i="1"] {
+    z-index: 4;
+}
+
+.page[data-i="2"] {
+    z-index: 3;
+}
+
+.page[data-i="3"] {
+    z-index: 2;
+} */
+
+.blankBack {
+    width: 100%;
+    height: 100%;
+    display: grid;
+    place-items: center;
+    font-size: 42px;
+    background:
+        radial-gradient(circle at 30% 30%, rgba(255, 255, 255, .9), transparent 45%),
+        rgba(255, 255, 255, .82);
+    color: rgba(255, 79, 161, .9);
+}
+
+.pageInner {
+    position: absolute;
+    inset: 0;
+    transform-style: preserve-3d;
+    border-radius: 18px;
+}
+
+.pageFront,
+.pageBack {
+    position: absolute;
+    inset: 0;
+    backface-visibility: hidden;
+    border-radius: 18px;
+    overflow: hidden;
+    background: rgba(255, 255, 255, .85);
+    border: 1px solid rgba(255, 255, 255, .70);
+}
+
+.pageBack {
+    transform: rotateY(180deg);
+}
+
+.page img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+.page.flipped {
+    transform: rotateY(-180deg);
+
+    /* ✅ สำคัญมาก: ไม่ให้หน้าที่พับแล้วบังคลิก */
+    pointer-events: none;
+}
+
+/* ปกหลัง (ด้านล่างสุด) */
+.bookBack {
+    position: absolute;
+    inset: 14px;
+    border-radius: 18px;
+    background:
+        radial-gradient(circle at 30% 30%, rgba(255, 255, 255, .75), transparent 40%),
+        radial-gradient(circle at 70% 70%, rgba(255, 255, 255, .55), transparent 45%),
+        rgba(255, 255, 255, .60);
+    border: 1px solid rgba(255, 255, 255, .70);
+    z-index: 1;
+}
+
+/* dots */
+.bookDots {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+    justify-content: center;
+    margin-top: 2px;
+}
+
+.bookDots .dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 999px;
+    background: rgba(65, 10, 35, .25);
+}
+
+.bookDots .dot.on {
+    background: rgba(255, 79, 161, .9);
+}
